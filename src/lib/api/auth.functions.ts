@@ -5,7 +5,7 @@ import { getCookie, setCookie, deleteCookie } from "@tanstack/react-start/server
 const SESSION_COOKIE = "auth_session";
 
 export const signUp = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ email: z.string().email(), password: z.string().min(6) }))
+  .validator(z.object({ email: z.string().email(), password: z.string().min(6) }))
   .handler(async ({ data }) => {
     const { createUser } = await import("../auth.server");
     const user = createUser(data.email, data.password);
@@ -14,7 +14,7 @@ export const signUp = createServerFn({ method: "POST" })
   });
 
 export const signIn = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ email: z.string().email(), password: z.string().min(6) }))
+  .validator(z.object({ email: z.string().email(), password: z.string().min(6) }))
   .handler(async ({ data }) => {
     const { verifyUser } = await import("../auth.server");
     const user = verifyUser(data.email, data.password);
